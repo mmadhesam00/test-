@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#38251b">
   <title>منوی کافه | دکان قهوه فروشی</title>
 
   <style>
@@ -17,7 +18,8 @@
       font-family: Tahoma, sans-serif;
       background: #f5eee5;
       color: #38251b;
-      padding: 25px 15px;
+      padding: 20px 14px;
+      min-height: 100vh;
     }
 
     .container {
@@ -27,16 +29,17 @@
 
     header {
       text-align: center;
-      padding: 35px 15px;
-      background: #38251b;
+      padding: 38px 15px;
+      background: linear-gradient(145deg, #503527, #24170f);
       color: #f5dfc1;
       border-radius: 20px;
-      margin-bottom: 25px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px #38251b20;
     }
 
     header h1 {
       font-size: 25px;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     header p {
@@ -46,7 +49,7 @@
 
     .menu-title {
       font-size: 18px;
-      margin-bottom: 15px;
+      margin-bottom: 16px;
     }
 
     .product {
@@ -58,7 +61,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: 0.2s;
+      transition: 0.25s;
+      animation: appear 0.4s ease both;
     }
 
     .product:hover {
@@ -68,7 +72,7 @@
 
     .product h3 {
       font-size: 15px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .product small {
@@ -86,11 +90,40 @@
       white-space: nowrap;
     }
 
+    .status {
+      text-align: center;
+      padding: 25px;
+      color: #9b8876;
+      font-size: 13px;
+    }
+
     footer {
       text-align: center;
-      margin-top: 30px;
+      margin-top: 35px;
+      padding: 20px;
       color: #9b8876;
       font-size: 11px;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 400px) {
+      header h1 {
+        font-size: 21px;
+      }
+
+      .product {
+        padding: 15px;
+      }
     }
   </style>
 </head>
@@ -104,9 +137,11 @@
       <p>اینجا با ما، حالِ دلت خوبه!</p>
     </header>
 
-    <h2 class="menu-title">نوشیدنی‌های گرم</h2>
+    <h2 class="menu-title">منوی کافه</h2>
 
-    <main id="menu"></main>
+    <main id="menu">
+      <div class="status">در حال دریافت منو...</div>
+    </main>
 
     <footer>
       ساخته شده توسط Hesam-Haddad
@@ -115,27 +150,67 @@
   </div>
 
   <script>
-    const products = [
-      { name: "اسپرسو", english: "Espresso", price: "130" },
-      { name: "آمریکانو", english: "Americano", price: "150" },
-      { name: "کاپوچینو", english: "Cappuccino", price: "185" },
-      { name: "لاته", english: "Latte", price: "190" },
-      { name: "موکا", english: "Mocha", price: "245" }
-    ];
+    async function loadMenu() {
+      const menu = document.getElementById("menu");
 
-    const menu = document.getElementById("menu");
+      try {
+        const response = await fetch("./menu.json");
 
-    products.forEach(product => {
-      menu.innerHTML += `
-        <div class="product">
-          <div>
-            <h3>${product.name}</h3>
-            <small>${product.english}</small>
+        if (!response.ok) {
+          throw new Error("JSON not found");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.products)) {
+          throw new Error("Invalid menu data");
+        }
+
+        menu.innerHTML = "";
+
+        data.products.forEach((product, index) => {
+          const item = document.createElement("div");
+          item.className = "product";
+          item.style.animationDelay = `${index * 0.06}s`;
+
+          const info = document.createElement("div");
+
+          const name = document.createElement("h3");
+          name.textContent = product.name;
+
+          const english = document.createElement("small");
+          english.textContent = product.english || "";
+
+          const price = document.createElement("div");
+          price.className = "price";
+          price.textContent = product.price;
+
+          info.appendChild(name);
+          info.appendChild(english);
+
+          item.appendChild(info);
+          item.appendChild(price);
+
+          menu.appendChild(item);
+        });
+
+        if (data.products.length === 0) {
+          menu.innerHTML = '<div class="status">هنوز محصولی ثبت نشده است.</div>';
+        }
+
+      } catch (error) {
+        console.error(error);
+        menu.innerHTML = `
+          <div class="status">
+            دریافت اطلاعات منو با مشکل مواجه شد.
+            <br><br>
+            لطفاً فایل menu.json را بررسی کنید.
           </div>
-          <div class="price">${product.price}</div>
-        </div>
-      `;
-    });
+        `;
+      }
+    }
+
+    loadMenu();
   </script>
 
 </body>
