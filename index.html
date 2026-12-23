@@ -1,1 +1,142 @@
-heloo:)
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منوی کافه | دکان قهوه فروشی</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Tahoma, sans-serif;
+      background: #f5eee5;
+      color: #38251b;
+      padding: 25px 15px;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 35px 15px;
+      background: #38251b;
+      color: #f5dfc1;
+      border-radius: 20px;
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      font-size: 25px;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      font-size: 13px;
+      color: #d7b995;
+    }
+
+    .menu-title {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .product {
+      background: #fffaf4;
+      border: 1px solid #e8d8c6;
+      border-radius: 14px;
+      padding: 17px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+
+    .product:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 18px #38251b12;
+    }
+
+    .product h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .product small {
+      color: #a18b77;
+      font-size: 11px;
+      direction: ltr;
+      display: block;
+      text-align: right;
+    }
+
+    .price {
+      color: #a87532;
+      font-size: 15px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #9b8876;
+      font-size: 11px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <header>
+      <h1>دُکّانِ قَهوِه‌ فُروشی</h1>
+      <p>اینجا با ما، حالِ دلت خوبه!</p>
+    </header>
+
+    <h2 class="menu-title">نوشیدنی‌های گرم</h2>
+
+    <main id="menu"></main>
+
+    <footer>
+      ساخته شده توسط Hesam-Haddad
+    </footer>
+
+  </div>
+
+  <script>
+    const products = [
+      { name: "اسپرسو", english: "Espresso", price: "130" },
+      { name: "آمریکانو", english: "Americano", price: "150" },
+      { name: "کاپوچینو", english: "Cappuccino", price: "185" },
+      { name: "لاته", english: "Latte", price: "190" },
+      { name: "موکا", english: "Mocha", price: "245" }
+    ];
+
+    const menu = document.getElementById("menu");
+
+    products.forEach(product => {
+      menu.innerHTML += `
+        <div class="product">
+          <div>
+            <h3>${product.name}</h3>
+            <small>${product.english}</small>
+          </div>
+          <div class="price">${product.price}</div>
+        </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>
